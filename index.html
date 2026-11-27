@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+<style>
+@import url('https://googleapis.com');
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #261018;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(138, 52, 78, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 88% 28%, rgba(156, 94, 68, 0.35) 0%, transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(102, 36, 56, 0.45) 0%, transparent 55%),
+    linear-gradient(160deg, #421926 0%, #290f18 48%, #1a090f 100%);
+  color: #f7efec;
+  max-width: 960px;
+  margin: 22px auto;
+  padding: 0 14px 48px 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Основные карточки с объёмной тенью */
+.card {
+  background: linear-gradient(145deg, rgba(52, 21, 32, 0.94) 0%, rgba(35, 14, 22, 0.96) 100%);
+  border-radius: 22px;
+  padding: 26px;
+  margin-bottom: 20px;
+  border: 1.5px solid rgba(232, 198, 176, 0.22);
+  box-shadow: 0 20px 45px rgba(14, 5, 8, 0.5), inset 0 1.5px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ботаническая SVG-ветвь с листьями в правом верхнем углу верхней карточки */
+.card.no-print::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: -14px;
+  width: 240px;
+  height: 240px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 240 240' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='240' y2='240' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23f0cbb6'/%3E%3Cstop offset='100%25' stop-color='%239e5c47'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='40' y1='0' x2='220' y2='180' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%238c3852'/%3E%3Cstop offset='100%25' stop-color='%234a1a29'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M235 5C180 48 132 108 92 188' stroke='url(%23g1)' stroke-width='2' stroke-linecap='round' opacity='0.65'/%3E%3Cpath d='M188 46C148 26 112 34 96 62C126 74 162 68 188 46Z' fill='url(%23g2)' stroke='url(%23g1)' stroke-width='1.5' opacity='0.8'/%3E%3Cpath d='M186 46C154 48 126 54 102 61' stroke='%23f2d5c4' stroke-width='1' opacity='0.5'/%3E%3Cpath d='M154 84C110 72 78 88 68 118C100 124 134 110 154 84Z' fill='url(%23g1)' opacity='0.28'/%3E%3Cpath d='M154 84C110 72 78 88 68 118C100 124 134 110 154 84Z' stroke='url(%23g1)' stroke-width='1.5' opacity='0.75'/%3E%3Cpath d='M198 62C216 98 206 136 178 152C166 122 174 88 198 62Z' fill='url(%23g2)' stroke='url(%23g1)' stroke-width='1.5' opacity='0.75'/%3E%3Cpath d='M162 102C184 136 176 174 148 192C136 162 142 128 162 102Z' fill='url(%23g1)' opacity='0.22'/%3E%3Cpath d='M162 102C184 136 176 174 148 192C136 162 142 128 162 102Z' stroke='url(%23g1)' stroke-width='1.5' opacity='0.7'/%3E%3Cpath d='M124 132C86 128 58 148 54 176C82 178 110 160 124 132Z' fill='url(%23g2)' stroke='url(%23g1)' stroke-width='1.5' opacity='0.65'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* Вторая ботаническая SVG-ветвь внизу карточки результатов */
+#resultArea .card:first-of-type::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  right: -15px;
+  width: 210px;
+  height: 210px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 220 220' fill='none'%3E%3Cpath d='M215 210C165 165 125 110 95 40' stroke='%23e6bfa9' stroke-width='1.8' stroke-linecap='round' opacity='0.45'/%3E%3Cpath d='M168 162C128 176 96 162 86 134C116 124 148 136 168 162Z' fill='%2380324a' stroke='%23e6bfa9' stroke-width='1.4' opacity='0.55'/%3E%3Cpath d='M138 122C98 130 68 112 64 84C94 78 124 94 138 122Z' fill='%23d9ab92' opacity='0.2' stroke='%23e6bfa9' stroke-width='1.4'/%3E%3Cpath d='M180 148C194 110 180 76 152 64C144 92 156 124 180 148Z' fill='%2380324a' stroke='%23e6bfa9' stroke-width='1.4' opacity='0.5'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* Декоративный золотой листок рядом с главным заголовком */
+h1 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #faf0eb;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+h1::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M24 4C13 4 5 11 4 23C16 22 24 14 24 4Z' fill='%23d9ab92' fill-opacity='0.28' stroke='%23ebd0c0' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M4 23C10 17 16 11 24 4' stroke='%23ebd0c0' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M12 15C11 12 11 9 12 7M15 12C18 13 20 13 22 12' stroke='%23ebd0c0' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+h2 {
+  margin: 0 0 18px 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #f7eae3;
+  letter-spacing: 0.2px;
+  position: relative;
+  z-index: 1;
+}
+
+h3 {
+  margin: 20px 0 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d1b2bc;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Шапка и навигация по дням */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid rgba(232, 198, 176, 0.16);
+  position: relative;
+  z-index: 1;
+}
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.diary-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(24, 9, 14, 0.82);
+  padding: 5px 9px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(232, 198, 176, 0.22);
+}
+
+.btn-nav {
+  background: #3d1825;
+  border: 1.5px solid rgba(232, 198, 176, 0.2);
+  color: #f5e5dc;
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.btn-nav:hover {
+  background: #542233;
+  border-color: #e6c3af;
+}
+
+.btn-db {
+  background: linear-gradient(145deg, #8c533e 0%, #693b2b 100%);
+  border: 1.5px solid rgba(242, 212, 194, 0.35);
+  color: #faf0ea;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+  box-shadow: 0 6px 14px rgba(24, 9, 12, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-db:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(145deg, #a16149 0%, #7a4634 100%);
+}
+
+input[type="date"] {
+  border: 1.5px solid rgba(232, 198, 176, 0.22);
+  background: #30131d;
+  border-radius: 9px;
+  padding: 4px 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #faf0eb;
+  font-family: inherit;
+  color-scheme: dark;
+}
+
+/* Переключатель режимов */
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: rgba(22, 8, 13, 0.8);
+  padding: 6px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(232, 198, 176, 0.18);
+  position: relative;
+  z-index: 1;
+}
+
+.tab-btn {
+  flex: 1;
+  background: transparent;
+  color: #c4a3ad;
+  border: none;
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.22s ease;
+}
+
+.tab-btn:hover {
+  color: #faf0eb;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #ebd3c1 0%, #cfa991 100%);
+  color: #2e141c;
+  box-shadow: 0 6px 16px rgba(18, 6, 10, 0.4), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Поля ввода КБЖУ */
+.kbju-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.kbju-grid .field {
+  flex: 1 1 180px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #d6b8c1;
+}
+
+input[type="number"], input[type="text"], select {
+  padding: 10px 13px;
+  border: 1.5px solid rgba(232, 198, 176, 0.22);
+  border-radius: 12px;
+  font-size: 14.5px;
+  width: 100%;
+  background: rgba(22, 8, 13, 0.88);
+  color: #faf2ee;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="number"]:focus, input[type="text"]:focus, select:focus {
+  outline: none;
+  border-color: #e6c3af;
+  background: #2b1019;
+  box-shadow: 0 0 0 3px rgba(230, 195, 175, 0.16);
+}
+
+input.input-error {
+  border-color: #e09b6c;
+  background: #381b18;
+}
+
+/* Подсказка по балансу */
+.info-box {
+  display: none;
+  background: rgba(156, 94, 68, 0.26);
+  border: 1.5px solid rgba(232, 198, 176, 0.38);
+  border-radius: 14px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  color: #f7e1d4;
+  font-size: 13.5px;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-fix {
+  background: linear-gradient(135deg, #ebd3c1 0%, #cfa991 100%);
+  color: #2e141c;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+/* Главная кнопка розового золота */
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(180deg, #f2dcd0 0%, #d4ad96 100%);
+  color: #2d121b;
+  border: none;
+  padding: 15px;
+  border-radius: 16px;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 5, 8, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 28px rgba(15, 5, 8, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* БАДы */
+.supplements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.sup-label {
+background: rgba(34, 13, 21, 0.92);
+border: 1.5px solid rgba(232, 198, 176, 0.2);
+padding: 8px 13px;
+border-radius: 13px;
+cursor: pointer;
+font-size: 13.5px;
+color: #f2e4df;
+display: flex;
+align-items: center;
+gap: 7px;
+transition: all 0.15s ease;
+}
+.sup-label:hover {
+border-color: #e6c3af;
+background: #3b1724;
+}
+.sup-label input[type="checkbox"] {
+accent-color: #dfb79f;
+width: 15px;
+height: 15px;
+}
+/* Ручной ввод */
+.manual-form {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+background: rgba(24, 9, 14, 0.82);
+padding: 16px;
+border-radius: 16px;
+border: 1.5px solid rgba(232, 198, 176, 0.2);
+margin-bottom: 14px;
+align-items: flex-end;
+position: relative;
+z-index: 1;
+}
+.manual-form .field {
+flex: 1 1 160px;
+}
+.btn-add {
+background: linear-gradient(180deg, #f2dcd0 0%, #d4ad96 100%);
+color: #2d121b;
+border: none;
+padding: 11px 18px;
+border-radius: 12px;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+}
+/* Заголовок меню и PDF */
+.result-header {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+margin-bottom: 18px;
+padding-bottom: 12px;
+border-bottom: 1.5px solid rgba(232, 198, 176, 0.16);
+position: relative;
+z-index: 1;
+}
+.btn-pdf {
+background: linear-gradient(145deg, #7d364d 0%, #5c2537 100%);
+color: #faf0ec;
+border: 1.5px solid rgba(232, 198, 176, 0.28);
+padding: 8px 15px;
+border-radius: 12px;
+font-size: 13px;
+font-weight: 600;
+cursor: pointer;
+box-shadow: 0 4px 12px rgba(18, 6, 10, 0.35);
+transition: all 0.2s;
+}
+.btn-pdf:hover {
+background: linear-gradient(145deg, #91405a 0%, #6e2d42 100%);
+}
+/* Приёмы пищи */
+.meal-block {
+background: linear-gradient(145deg, rgba(58, 24, 36, 0.78) 0%, rgba(38, 15, 23, 0.88) 100%);
+border: 1.5px solid rgba(232, 198, 176, 0.18);
+border-left: 5px solid #d4ad96;
+border-radius: 16px;
+padding: 16px 18px;
+margin-bottom: 14px;
+box-shadow: 0 8px 20px rgba(14, 5, 8, 0.28);
+page-break-inside: avoid;
+position: relative;
+z-index: 1;
+}
+.meal-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 10px;
+margin-bottom: 8px;
+}
+.meal-title {
+font-family: 'Cormorant Garamond', Georgia, serif;
+font-weight: 700;
+font-size: 20px;
+color: #f7e6dc;
+}
+.meal-kbju {
+font-size: 12.5px;
+color: #ccaab5;
+margin-top: 2px;
+}
+.btn-small {
+background: rgba(232, 198, 176, 0.14);
+color: #f5e2d7;
+border: 1.5px solid rgba(232, 198, 176, 0.28);
+padding: 6px 12px;
+font-size: 12.5px;
+border-radius: 10px;
+cursor: pointer;
+font-weight: 600;
+}
+.btn-small:hover {
+background: rgba(232, 198, 176, 0.24);
+}
+.btn-del {
+background: rgba(219, 96, 96, 0.25);
+color: #f7b2b2;
+border: 1.5px solid rgba(219, 96, 96, 0.4);
+padding: 4px 9px;
+font-size: 12.5px;
+border-radius: 8px;
+cursor: pointer;
+margin-left: 8px;
+}
+.item-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 9px 0;
+border-bottom: 1.5px dashed rgba(232, 198, 176, 0.16);
+gap: 10px;
+}
+.item-row:last-child {
+border-bottom: none;
+padding-bottom: 2px;
+}
+.item-name {
+font-size: 14.5px;
+font-weight: 500;
+color: #faf2ee;
+}
+.item-sub {
+font-size: 12px;
+color: #c4a3ad;
+margin-top: 2px;
+}
+.item-right {
+text-align: right;
+white-space: nowrap;
+font-size: 14.5px;
+color: #f0d7c9;
+}
+.badge-fixed {
+background: rgba(156, 94, 68, 0.45);
+color: #f7e4d7;
+border: 1.5px solid rgba(232, 198, 176, 0.3);
+font-size: 11px;
+padding: 1px 7px;
+border-radius: 8px;
+margin-left: 6px;
+font-weight: 600;
+}
+/* Плашки итогов КБЖУ */
+.summary-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 14px;
+margin-bottom: 24px;
+position: relative;
+z-index: 1;
+}
+.stat-box {
+flex: 1 1 250px;
+background: linear-gradient(145deg, #753046 0%, #542031 100%);
+padding: 16px;
+border-radius: 18px;
+text-align: center;
+border: 1.5px solid rgba(255, 255, 255, 0.14);
+box-shadow: 0 10px 24px rgba(15, 5, 8, 0.38);
+}
+.stat-box:nth-child(2),
+.stat-box:nth-child(5) {
+background: linear-gradient(145deg, #874e3b 0%, #613628 100%);
+}
+.stat-box:nth-child(3),
+.stat-box:nth-child(6) {
+background: linear-gradient(145deg, #a37865 0%, #7d5949 100%);
+}
+.stat-lbl {
+font-size: 12px;
+font-weight: 600;
+color: rgba(250, 240, 235, 0.85);
+margin-bottom: 4px;
+}
+.stat-val {
+font-family: 'Cormorant Garamond', Georgia, serif;
+font-size: 27px;
+font-weight: 700;
+color: #ffffff;
+}
+.stat-target {
+font-size: 12px;
+color: rgba(250, 240, 235, 0.72);
+margin-top: 2px;
+}
+/* Витамины и минералы */
+.micro-hint {
+font-size: 13px;
+color: #ccaab5;
+margin-bottom: 14px;
+}
+.micro-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+align-items: flex-start;
+}
+.bar-wrap {
+flex: 1 1 280px;
+background: rgba(38, 15, 23, 0.92);
+border: 1.5px solid rgba(232, 198, 176, 0.18);
+border-radius: 15px;
+padding: 13px 15px;
+cursor: pointer;
+box-shadow: 0 6px 16px rgba(14, 5, 8, 0.28);
+transition: all 0.2s ease;
+page-break-inside: avoid;
+}
+.bar-wrap:hover {
+border-color: #e6c3af;
+background: #33131e;
+}
+.bar-header {
+display: flex;
+justify-content: space-between;
+font-size: 13px;
+color: #f7ede9;
+margin-bottom: 7px;
+gap: 6px;
+}
+.bar-bg {
+background: rgba(18, 6, 10, 0.82);
+height: 8px;
+border-radius: 6px;
+overflow: hidden;
+}
+.bar-fill {
+height: 100%;
+background: linear-gradient(90deg, #6e9e82 0%, #96c7aa 100%);
+border-radius: 6px;
+}
+.bar-warn {
+background: linear-gradient(90deg, #c78b5e 0%, #ebb68d 100%);
+}
+.bar-danger {
+background: linear-gradient(90deg, #c75464 0%, #ed7b8b 100%);
+}
+.micro-details {
+display: none;
+margin-top: 9px;
+padding-top: 7px;
+border-top: 1.5px dashed rgba(232, 198, 176, 0.2);
+font-size: 12px;
+color: #dec4cc;
+}
+.micro-details.open {
+display: block;
+}
+.source-line {
+display: flex;
+justify-content: space-between;
+padding: 2.5px 0;
+gap: 8px;
+}
+/* Модальное окно базы продуктов */
+.modal-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(16, 6, 9, 0.82);
+backdrop-filter: blur(6px);
+z-index: 1000;
+overflow-y: auto;
+padding: 16px;
+}
+.modal-box {
+background: #2b1019;
+max-width: 760px;
+margin: 20px auto;
+border-radius: 22px;
+padding: 24px;
+border: 1.5px solid #d4ad96;
+box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+color: #f7efec;
+}
+.modal-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 16px;
+border-bottom: 1.5px solid rgba(232, 198, 176, 0.22);
+padding-bottom: 12px;
+}
+.db-form-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+background: rgba(22, 8, 13, 0.85);
+padding: 15px;
+border-radius: 16px;
+border: 1.5px solid rgba(232, 198, 176, 0.2);
+margin-bottom: 16px;
+}
+.db-form-grid .field {
+flex: 1 1 150px;
+}
+.db-list-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 11px 12px;
+border-bottom: 1.5px solid rgba(232, 198, 176, 0.14);
+gap: 10px;
+}
+/* Светлая версия при печати в PDF */
+.pdf-only-title {
+display: none;
+font-family: 'Cormorant Garamond', Georgia, serif;
+font-size: 24px;
+font-weight: 700;
+margin-bottom: 12px;
+color: #290f18;
+border-bottom: 2px solid #753046;
+padding-bottom: 6px;
+}
+@media print {
+body { background: #fff !important; color: #1e293b !important; margin: 0; padding: 0; max-width: 100%; }
+.no-print, .no-pdf, .modal-overlay, .card.no-print::after, #resultArea .card:first-of-type::after, h1::before { display: none !important; }
+.pdf-only-title { display: block !important; }
+.card, .meal-block, .stat-box, .bar-wrap { background: #fff !important; color: #1e293b !important; box-shadow: none !important; border: 1.5px solid #cbd5e1 !important; }
+h2, .meal-title, .stat-val, .stat-lbl, .stat-target, .item-name, .item-right, .bar-header { color: #0f172a !important; }
+.bar-bg { background: #e2e8f0 !important; }
+.bar-wrap { flex: 1 1 45%; }
+}
+
+
+.botanical-decor {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.75;
+}
+.botanical-decor svg {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* Шкала общей оценки нутриентов */
+.score-card {
+  background: linear-gradient(145deg, rgba(66, 26, 40, 0.85) 0%, rgba(42, 16, 25, 0.92) 100%);
+  border: 1.5px solid rgba(232, 198, 176, 0.32);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 24px rgba(14, 5, 8, 0.35);
+}
+.score-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.score-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f7e6dc;
+}
+.score-badge {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d121b;
+  background: linear-gradient(135deg, #f2dcd0 0%, #d4ad96 100%);
+  padding: 4px 14px;
+  border-radius: 12px;
+}
+.score-bar-bg {
+  background: rgba(18, 6, 10, 0.85);
+  height: 11px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.score-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6e9e82 0%, #a3d9b8 100%);
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+.score-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: #dec4cc;
+}
+
+</style>
+</head>
+<body>
+<div class="botanical-decor no-print" aria-hidden="true">
+  <svg viewBox="0 0 380 380" fill="none">
+    <defs>
+      <filter id="leafShadow" x="-20%" y="-20%" width="150%" height="150%">
+        <feDropShadow dx="-8" dy="14" stdDeviation="10" flood-color="#0a0205" flood-opacity="0.65"/>
+      </filter>
+      <linearGradient id="burgundyLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#9e3d5b"/>
+        <stop offset="50%" stop-color="#692037"/>
+        <stop offset="100%" stop-color="#380e1c"/>
+      </linearGradient>
+      <linearGradient id="roseGoldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f5d5c3"/>
+        <stop offset="45%" stop-color="#c98e73"/>
+        <stop offset="100%" stop-color="#7a4635"/>
+      </linearGradient>
+      <linearGradient id="copperLeaf" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#d49577"/>
+        <stop offset="55%" stop-color="#874836"/>
+        <stop offset="100%" stop-color="#421b14"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Стебель -->
+    <path d="M375 -10 C295 55, 225 140, 155 265" stroke="#cfa189" stroke-width="3.5" stroke-linecap="round" filter="url(#leafShadow)"/>
+
+    <!-- Верхний крупный бордовый лист с прожилками -->
+    <g filter="url(#leafShadow)">
+      <path d="M310 52 C245 12, 165 25, 132 78 C192 104, 265 92, 310 52 Z" fill="url(#burgundyLeaf)"/>
+      <path d="M308 52 C250 56, 192 66, 136 77" stroke="#e8beaa" stroke-width="1.4" stroke-opacity="0.7"/>
+      <path d="M268 55 L245 38 M235 60 L208 42 M200 66 L175 51 M260 57 L242 76 M225 63 L204 82 M190 69 L168 85" stroke="#e8beaa" stroke-width="0.9" stroke-opacity="0.45"/>
+    </g>
+
+    <!-- Центральный объёмный лист цвета розового золота -->
+    <g filter="url(#leafShadow)">
+      <path d="M258 116 C182 92, 115 122, 92 182 C158 196, 222 170, 258 116 Z" fill="url(#roseGoldLeaf)"/>
+      <path d="M255 117 C200 138, 148 158, 96 181" stroke="#fff0e6" stroke-width="1.5" stroke-opacity="0.85"/>
+      <path d="M218 131 L188 116 M185 145 L154 130 M152 158 L124 146 M212 134 L196 160 M178 148 L160 174 M144 162 L126 183" stroke="#fff0e6" stroke-width="0.9" stroke-opacity="0.55"/>
+    </g>
+
+    <!-- Правый нижний медный лист -->
+    <g filter="url(#leafShadow)">
+      <path d="M326 84 C362 152, 344 228, 290 258 C264 198, 282 132, 326 84 Z" fill="url(#copperLeaf)"/>
+      <path d="M325 87 C315 142, 304 198, 291 254" stroke="#f2cfc0" stroke-width="1.4" stroke-opacity="0.75"/>
+      <path d="M318 125 L340 144 M311 162 L334 182 M303 198 L322 218 M316 132 L292 148 M309 168 L284 186 M301 204 L280 220" stroke="#f2cfc0" stroke-width="0.9" stroke-opacity="0.45"/>
+    </g>
+
+    <!-- Нижний глубокий бордовый лист -->
+    <g filter="url(#leafShadow)">
+      <path d="M212 186 C248 246, 232 312, 184 342 C162 290, 174 230, 212 186 Z" fill="url(#burgundyLeaf)"/>
+      <path d="M211 189 C203 238, 194 288, 185 338" stroke="#e8beaa" stroke-width="1.3" stroke-opacity="0.7"/>
+      <path d="M206 222 L226 240 M199 258 L220 276 M192 292 L210 308 M204 228 L182 244 M197 264 L176 280" stroke="#e8beaa" stroke-width="0.85" stroke-opacity="0.45"/>
+    </g>
+  </svg>
+</div>
+
+
+
+<div class="card no-print">
+  <div class="top-bar">
+    <h1>Нутриенты</h1>
+    <div class="top-actions">
+      <button class="btn-db" onclick="openDbModal()">⚙️ База продуктов</button>
+      <div class="diary-nav">
+        <button class="btn-nav" onclick="changeDate(-1)">◀</button>
+        <input type="date" id="diaryDate" onchange="onDateChange()">
+        <button class="btn-nav" onclick="changeDate(1)">▶</button>
+        <button class="btn-nav" onclick="setToday()" style="font-weight:500;">Сегодня</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="tab-btn active" id="tabAuto" onclick="switchMode('auto')">🎲 Конструктор рациона</button>
+    <button class="tab-btn" id="tabManual" onclick="switchMode('manual')">✍️ Свой ввод из базы</button>
+  </div>
+
+  <div class="kbju-grid">
+    <div class="field">
+      <label>Белки (г) — приоритет №1:</label>
+      <input type="number" id="targetP" value="130" step="5" oninput="onSettingsChange()">
+    </div>
+    <div class="field">
+      <label>Жиры (г) — приоритет №1:</label>
+      <input type="number" id="targetF" value="60" step="5" oninput="onSettingsChange()">
+    </div>
+    <div class="field">
+      <label>Углеводы (г) — приоритет №1:</label>
+      <input type="number" id="targetC" value="185" step="5" oninput="onSettingsChange()">
+    </div>
+    <div class="field">
+      <label>Ориентир ккал (вторично):</label>
+      <input type="number" id="targetKcal" value="1800" step="10" oninput="onSettingsChange()">
+    </div>
+  </div>
+
+  <div class="info-box" id="kbjuInfo"></div>
+
+  <div id="panelAuto">
+    <button class="btn-primary" id="btnGenerate" onclick="generatePlan()">Собрать рацион под цели БЖУ</button>
+  </div>
+
+  <div id="panelManual" style="display:none;">
+    <div class="manual-form">
+      <div class="field">
+        <label>Прием пищи:</label>
+        <select id="manualMealSelect">
+          <option value="0">Завтрак</option>
+          <option value="1">Перекус 1 (на учебу)</option>
+          <option value="2">Обед</option>
+          <option value="3">Перекус 2 (полдник)</option>
+          <option value="4">Ужин</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Поиск продукта из базы:</label>
+        <input type="text" id="manualProductSearch" list="productsDatalist" placeholder="Начните вводить название..." oninput="onManualProductSearch()" onfocus="this.select()">
+        <datalist id="productsDatalist"></datalist>
+      </div>
+      <div class="field">
+        <label>Вес (г):</label>
+        <input type="number" id="manualGrams" value="100" min="1" max="2000">
+      </div>
+      <button class="btn-add" onclick="addManualItem()">+ Добавить</button>
+    </div>
+  </div>
+
+  <h3>Мои принимаемые добавки (БАДы):</h3>
+  <div class="supplements" id="supplementsList"></div>
+</div>
+
+<div id="resultArea" style="display:none;">
+  <div class="pdf-only-title" id="pdfHeaderTitle">Дневник питания и нутриентов</div>
+  <div class="card">
+    <div class="result-header">
+      <h2 style="margin:0;">Меню на <span id="menuDateLabel">день</span></h2>
+      <button class="btn-pdf no-pdf" onclick="exportToPDF()">📄 Сохранить в PDF</button>
+    </div>
+    <div id="mealsOutput"></div>
+  </div>
+  <div class="card">
+    <h2>Итоги дня по КБЖУ, воде и клетчатке</h2>
+    <div class="summary-grid" id="macroSummary"></div>
+          <div id="nutrientScoreBox"></div>
+    <h2>Витамины и минералы (Еда + БАДы)</h2>
+    <div class="micro-hint no-pdf">💡 Нажмите на любой витамин или минерал, чтобы посмотреть, из чего он сложился.</div>
+    <div class="micro-grid" id="microBars"></div>
+  </div>
+</div>
+
+<!-- Модальное окно полного редактора базы продуктов -->
+<div class="modal-overlay" id="dbModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 style="margin:0;">База продуктов (состав на 100 г)</h2>
+      <button class="btn-small" onclick="closeDbModal()">✕ Закрыть</button>
+    </div>
+
+    <h3 id="dbFormTitle" style="margin-top:0;">Добавить новый продукт</h3>
+    <input type="hidden" id="editProdId">
+    <div class="db-form-grid">
+      <div class="field" style="grid-column: span 2;">
+        <label>Название продукта:</label>
+        <input type="text" id="dbName" placeholder="Например: Индейка филе">
+      </div>
+      <div class="field">
+        <label>Категория:</label>
+        <select id="dbRole">
+          <option value="protein">Белковый (мясо/рыба/яйца/творог)</option>
+          <option value="carb">Гарнир / каша (сложные углеводы)</option>
+          <option value="snack_carb">Перекус (фрукты / выпечка)</option>
+          <option value="fat">Жиры / орехи</option>
+          <option value="veggie">Овощи / зелень</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Приемы пищи:</label>
+        <select id="dbMeals">
+          <option value="lunch,dinner">Обед и Ужин</option>
+          <option value="breakfast">Только Завтрак</option>
+          <option value="breakfast,snack">Завтрак и Перекус</option>
+          <option value="snack">Только Перекус</option>
+          <option value="breakfast,lunch,dinner,snack">Любой прием пищи</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Белки (г):</label>
+        <input type="number" id="dbP" value="10" step="0.1" min="0">
+      </div>
+      <div class="field">
+        <label>Жиры (г):</label>
+        <input type="number" id="dbF" value="5" step="0.1" min="0">
+      </div>
+      <div class="field">
+        <label>Углеводы (г):</label>
+        <input type="number" id="dbC" value="15" step="0.1" min="0">
+      </div>
+      <div class="field">
+        <label>Ккал:</label>
+        <input type="number" id="dbKcal" value="145" step="1" min="0">
+      </div>
+      <div class="field">
+        <label>Мин. порция (г):</label>
+        <input type="number" id="dbMin" value="40" step="5" min="5">
+      </div>
+      <div class="field">
+        <label>Макс. порция (г):</label>
+        <input type="number" id="dbMax" value="220" step="5" min="10">
+      </div>
+      <div class="field">
+        <label>Вода (г):</label>
+        <input type="number" id="dbWater" value="70" step="0.1" min="0" max="100">
+      </div>
+      <div class="field">
+        <label>Клетчатка (г):</label>
+        <input type="number" id="dbFiber" value="1.5" step="0.1" min="0">
+      </div>
+
+
+      <!-- Сворачиваемый блок редактирования всех 31 витамина и минерала -->
+      <div style="grid-column: 1 / -1; margin-top: 4px;">
+        <button type="button" class="btn-small" onclick="toggleDbMicros()" style="width:100%; text-align:left; padding:9px 12px; background:#e0e7ff; color:#1e3a8a;">
+          🧪 Витамины и минералы на 100 г (нажмите, чтобы открыть/скрыть все 31 показатель) ▾
+        </button>
+        <div id="dbMicrosFields" class="db-form-grid" style="display:none; margin-top:8px; margin-bottom:0; background:#fff; border-color:#cbd5e1;"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+      <button class="btn-add" onclick="saveProductFromForm()">💾 Сохранить продукт</button>
+      <button class="btn-small" onclick="resetDbForm()">Очистить форму</button>
+      <button class="btn-small" onclick="resetDefaultProducts()" style="margin-left:auto; color:#b91c1c;">Сбросить базу по умолчанию</button>
+    </div>
+
+    <h3>Список продуктов в базе:</h3>
+    <div id="dbProductsList" style="max-height: 320px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 10px;"></div>
+  </div>
+</div>
+
+
+<script>
+const DEFAULT_PRODUCTS = [
+    { id: "eggs", name: "Яйца куриные", role: "protein", meals: ["breakfast"], min: 50, max: 200, kcal: 157, p: 12.7, f: 11.5, c: 0.7, water: 74, fiber: 0, micros: { vitA: 260, b_car: 60, b1: 0.07, b2: 0.44, choline: 251, b5: 1.3, b6: 0.14, b9: 47, b12: 0.52, vitC: 0, vitD: 2.2, vitE: 0.6, vitH: 20, vitK: 0.3, pp: 0.19, k: 140, ca: 55, mg: 12, na: 134, p_min: 192, cl: 156, fe: 2.5, i: 20, co: 10, mn: 0.03, cu: 83, mo: 6, se: 31, f_min: 55, cr: 4, zn: 1.1 } },
+    { id: "apple", name: "Яблоко свежее", role: "snack_carb", meals: ["breakfast", "snack"], min: 80, max: 250, kcal: 60, p: 0.8, f: 0.4, c: 13.4, water: 83.5, fiber: 1.6, micros: { vitA: 61, b_car: 650, b1: 0.03, b2: 0.03, choline: 7.5, b5: 0.2, b6: 0.12, b9: 44, b12: 0, vitC: 32, vitD: 0, vitE: 0.9, vitH: 0.8, vitK: 4.2, pp: 0.66, k: 168, ca: 11, mg: 10, na: 1.3, p_min: 16, cl: 0, fe: 0.16, i: 6.5, co: 0, mn: 0.06, cu: 110, mo: 0, se: 0.6, f_min: 0, cr: 1.4, zn: 0.1 } },
+    { id: "banana", name: "Банан (1 шт)", role: "snack_carb", meals: ["breakfast", "snack"], fixed: true, weight: 120, kcal: 89, p: 1.1, f: 0.3, c: 22.8, water: 75, fiber: 2.6, micros: { vitA: 3, b_car: 26, b1: 0.03, b2: 0.07, choline: 9.8, b5: 0.33, b6: 0.37, b9: 20, b12: 0, vitC: 8.7, vitD: 0, vitE: 0.1, vitH: 2.6, vitK: 0.5, pp: 0.67, k: 358, ca: 5, mg: 27, na: 1, p_min: 22, cl: 12, fe: 0.26, i: 2, co: 0, mn: 0.27, cu: 78, mo: 5, se: 1.0, f_min: 2.2, cr: 1, zn: 0.15 } },
+    { id: "nuts", name: "Грецкий орех", role: "fat", meals: ["breakfast", "snack"], min: 10, max: 45, kcal: 654, p: 15.2, f: 65.2, c: 7.0, water: 4, fiber: 6.7, micros: { vitA: 1, b_car: 12, b1: 0.34, b2: 0.15, choline: 39, b5: 0.57, b6: 0.54, b9: 98, b12: 0, vitC: 1.3, vitD: 0, vitE: 0.7, vitH: 19, vitK: 2.7, pp: 1.1, k: 441, ca: 98, mg: 158, na: 2, p_min: 346, cl: 25, fe: 2.9, i: 3.1, co: 7.3, mn: 3.4, cu: 1586, mo: 16, se: 4.9, f_min: 685, cr: 10, zn: 3.1 } },
+    { id: "almond_nut_cookie_vv", name: "Печенье миндально-ореховое (ВкусВилл, 1 шт)", role: "snack_carb", meals: ["snack"], fixed: true, weight: 50, kcal: 416.3, p: 12.0, f: 13.9, c: 60.8, water: 10.5, fiber: 2.8, micros: { vitA: 0, b_car: 1, b1: 0.14, b2: 0.16, choline: 18.5, b5: 0.45, b6: 0.11, b9: 34, b12: 0.02, vitC: 0, vitD: 0, vitE: 3.1, vitH: 13.5, vitK: 0.1, pp: 3.8, k: 265, ca: 42, mg: 68, na: 165, p_min: 145, cl: 55, fe: 1.6, i: 3.5, co: 2.8, mn: 0.85, cu: 360, mo: 18, se: 9.5, f_min: 25, cr: 3.2, zn: 1.25 } },
+    { id: "mango", name: "Манго (свежее, мякоть)", role: "carb", meals: ["breakfast", "snack"], min: 50, max: 250, kcal: 60, p: 0.8, f: 0.4, c: 15.0, water: 83.5, fiber: 1.6, micros: { vitA: 54, b_car: 640, b1: 0.03, b2: 0.04, choline: 7.6, b5: 0.2, b6: 0.12, b9: 43, b12: 0, vitC: 36.4, vitD: 0, vitE: 0.9, vitH: 1.5, vitK: 4.2, pp: 0.67, k: 168, ca: 11, mg: 10, na: 1, p_min: 14, cl: 12, fe: 0.16, i: 2, co: 1, mn: 0.06, cu: 111, mo: 4, se: 0.6, f_min: 10, cr: 1, zn: 0.09 } },
+    { id: "cottage_cheese_5_parmalat_lf", name: "Творог 5% безлактозный (Parmalat Comfort)", role: "protein", meals: ["breakfast", "snack", "dinner"], min: 100, max: 260, kcal: 110, p: 14.0, f: 5.0, c: 2.3, water: 77.5, fiber: 0, micros: { vitA: 40, b_car: 25, b1: 0.04, b2: 0.26, choline: 28, b5: 0.35, b6: 0.1, b9: 32, b12: 1.05, vitC: 0.5, vitD: 0.1, vitE: 0.15, vitH: 7.5, vitK: 0.5, pp: 3.1, k: 112, ca: 164, mg: 23, na: 41, p_min: 220, cl: 65, fe: 0.4, i: 9, co: 2, mn: 0.02, cu: 60, mo: 8, se: 27, f_min: 32, cr: 1.5, zn: 0.45 } },
+    { id: "bread_rzhanoy_kray_zavarnoy", name: "Хлеб заварной «Ржаной край» в нарезке", role: "carb", meals: ["breakfast", "lunch", "dinner"], fixed: true, weight: 30, kcal: 280, p: 7.0, f: 1.0, c: 60.0, water: 26.5, fiber: 4.5, micros: { vitA: 0, b_car: 1, b1: 0.17, b2: 0.08, choline: 14, b5: 0.42, b6: 0.14, b9: 32, b12: 0, vitC: 0, vitD: 0, vitE: 0.85, vitH: 4.8, vitK: 1.2, pp: 2.2, k: 175, ca: 28, mg: 46, na: 510, p_min: 135, cl: 780, fe: 2.7, i: 4.5, co: 3.2, mn: 1.15, cu: 210, mo: 16, se: 18, f_min: 35, cr: 4.0, zn: 1.35 } },
+    { id: "buckwheat_boiled_mistral", name: "Гречка «Мистраль» (отварная на воде)", role: "carb", meals: ["breakfast", "lunch", "dinner"], min: 100, max: 350, kcal: 118, p: 4.5, f: 1.1, c: 21.7, water: 71.0, fiber: 3.7, micros: { vitA: 0, b_car: 2, b1: 0.11, b2: 0.06, choline: 17.5, b5: 0.38, b6: 0.12, b9: 11, b12: 0, vitC: 0, vitD: 0, vitE: 0.25, vitH: 3.2, vitK: 0.6, pp: 1.25, k: 122, ca: 7, mg: 65, na: 2, p_min: 98, cl: 11, fe: 2.1, i: 1.1, co: 1.6, mn: 0.52, cu: 210, mo: 11.5, se: 2.8, f_min: 7.5, cr: 1.3, zn: 0.68 } },
+    { id: "pasta_boiled", name: "Макароны из твёрдых сортов (отварные)", role: "carb", meals: ["lunch", "dinner"], min: 200, max: 350, kcal: 158, p: 5.8, f: 0.9, c: 30.9, water: 62.0, fiber: 1.8, micros: { vitA: 0, b_car: 0, b1: 0.05, b2: 0.03, choline: 6.5, b5: 0.14, b6: 0.05, b9: 7, b12: 0, vitC: 0, vitD: 0, vitE: 0.12, vitH: 1.4, vitK: 0.1, pp: 0.75, k: 44, ca: 7, mg: 18, na: 2, p_min: 58, cl: 12, fe: 0.65, i: 1.5, co: 1.2, mn: 0.32, cu: 100, mo: 12, se: 26.4, f_min: 18, cr: 1.0, zn: 0.51 } },
+    { id: "zucchini_caviar", name: "Икра кабачковая (ГОСТ)", role: "veg", meals: ["lunch", "dinner", "snack"], min: 20, max: 80, kcal: 97, p: 1.5, f: 7.0, c: 7.4, water: 80.5, fiber: 1.6, micros: { vitA: 120, b_car: 720, b1: 0.04, b2: 0.05, choline: 9.2, b5: 0.18, b6: 0.11, b9: 14, b12: 0, vitC: 4.5, vitD: 0, vitE: 3.2, vitH: 0.8, vitK: 7.5, pp: 0.72, k: 215, ca: 24, mg: 16, na: 520, p_min: 28, cl: 790, fe: 0.9, i: 2.0, co: 1.4, mn: 0.14, cu: 85, mo: 4.5, se: 0.5, f_min: 14, cr: 1.2, zn: 0.25 } },
+    { id: "kidney_beans_boiled", name: "Фасоль красная (отварная)", role: "protein", meals: ["lunch", "dinner"], min: 80, max: 250, kcal: 127, p: 8.7, f: 0.5, c: 22.8, water: 66.9, fiber: 6.4, micros: { vitA: 0, b_car: 2, b1: 0.16, b2: 0.06, choline: 30.5, b5: 0.22, b6: 0.12, b9: 130, b12: 0, vitC: 1.2, vitD: 0, vitE: 0.03, vitH: 4.5, vitK: 8.4, pp: 0.58, k: 405, ca: 35, mg: 42, na: 1, p_min: 138, cl: 14, fe: 2.22, i: 3.8, co: 5.5, mn: 0.43, cu: 215, mo: 75, se: 1.2, f_min: 14, cr: 3.1, zn: 1.0 } },
+    { id: "egg_poached", name: "Яйцо куриное пашот", role: "protein", meals: ["breakfast", "lunch", "dinner"], fixed: true, weight: 50, kcal: 143, p: 12.5, f: 9.5, c: 0.7, water: 75.8, fiber: 0, micros: { vitA: 160, b_car: 12, b1: 0.04, b2: 0.42, choline: 294, b5: 1.4, b6: 0.17, b9: 44, b12: 0.89, vitC: 0, vitD: 2.0, vitE: 1.05, vitH: 20.0, vitK: 0.3, pp: 3.5, k: 138, ca: 56, mg: 12, na: 140, p_min: 198, cl: 155, fe: 1.75, i: 24, co: 4.0, mn: 0.03, cu: 72, mo: 9.0, se: 30.7, f_min: 6.0, cr: 2.5, zn: 1.29 } },
+    { id: "kidney_beans_canned", name: "Фасоль красная консервированная (без заливки)", role: "protein", meals: ["lunch", "dinner", "snack"], min: 35, max: 80, kcal: 99, p: 6.7, f: 0.4, c: 17.5, water: 73.5, fiber: 5.5, micros: { vitA: 0, b_car: 1, b1: 0.08, b2: 0.04, choline: 22.0, b5: 0.15, b6: 0.08, b9: 78, b12: 0, vitC: 0.8, vitD: 0, vitE: 0.02, vitH: 3.2, vitK: 5.5, pp: 0.42, k: 275, ca: 28, mg: 29, na: 340, p_min: 102, cl: 520, fe: 1.55, i: 2.8, co: 4.0, mn: 0.31, cu: 155, mo: 52, se: 0.9, f_min: 10, cr: 2.2, zn: 0.72 } },
+    { id: "cottage_cheese_high_protein_lf_vv", name: "Творог безлактозный высокобелковый обезжиренный (ВкусВилл)", role: "protein", meals: ["breakfast", "snack", "dinner"], min: 100, max: 110, kcal: 94.5, p: 21.0, f: 0.5, c: 1.5, water: 75.5, fiber: 0, micros: { vitA: 4, b_car: 3, b1: 0.05, b2: 0.34, choline: 36, b5: 0.45, b6: 0.13, b9: 42, b12: 1.45, vitC: 0.5, vitD: 0.02, vitE: 0.03, vitH: 9.5, vitK: 0.1, pp: 4.6, k: 135, ca: 215, mg: 29, na: 52, p_min: 285, cl: 80, fe: 0.5, i: 11, co: 2.5, mn: 0.03, cu: 75, mo: 10, se: 36, f_min: 38, cr: 1.8, zn: 0.65 } },
+    { id: "viennese_pastry_berry", name: "Венский конвертик (фруктово-ягодный)", role: "carb", meals: ["breakfast", "snack"], fixed: true, weight: 70, kcal: 378, p: 5.0, f: 15.0, c: 55.0, water: 23.0, fiber: 1.8, micros: { vitA: 12, b_car: 45, b1: 0.08, b2: 0.06, choline: 14.5, b5: 0.24, b6: 0.04, b9: 15, b12: 0.08, vitC: 1.5, vitD: 0.15, vitE: 1.85, vitH: 2.2, vitK: 3.5, pp: 0.85, k: 95, ca: 22, mg: 15, na: 280, p_min: 62, cl: 430, fe: 0.95, i: 3.0, co: 1.2, mn: 0.35, cu: 85, mo: 8.5, se: 14.5, f_min: 18, cr: 1.4, zn: 0.55 } },
+    { id: "apple", name: "Яблоко (свежее, с кожурой)", role: "carb", meals: ["breakfast", "snack"], min: 100, max: 300, kcal: 52, p: 0.3, f: 0.2, c: 13.8, water: 85.6, fiber: 2.4, micros: { vitA: 3, b_car: 27, b1: 0.02, b2: 0.03, choline: 3.4, b5: 0.06, b6: 0.04, b9: 3, b12: 0, vitC: 4.6, vitD: 0, vitE: 0.18, vitH: 0.3, vitK: 2.2, pp: 0.09, k: 107, ca: 6, mg: 5, na: 1, p_min: 11, cl: 2, fe: 0.12, i: 2.0, co: 1.0, mn: 0.04, cu: 27, mo: 1.5, se: 0, f_min: 3.3, cr: 0.4, zn: 0.04 } },
+    { id: "carrot", name: "Морковь (свежая)", role: "veg", meals: ["breakfast", "lunch", "dinner", "snack"], min: 50, max: 200, kcal: 41, p: 0.9, f: 0.2, c: 9.6, water: 88.3, fiber: 2.8, micros: { vitA: 835, b_car: 8285, b1: 0.07, b2: 0.06, choline: 8.8, b5: 0.27, b6: 0.14, b9: 19, b12: 0, vitC: 5.9, vitD: 0, vitE: 0.66, vitH: 0.06, vitK: 13.2, pp: 0.98, k: 320, ca: 33, mg: 12, na: 69, p_min: 35, cl: 63, fe: 0.3, i: 5.0, co: 2.0, mn: 0.14, cu: 45, mo: 4.0, se: 0.1, f_min: 3.2, cr: 3.0, zn: 0.24 } },
+    { id: "oatmeal_milk_1_8", name: "Каша овсяная на молоке 1.8% (без сахара)", role: "carb", meals: ["breakfast"], min: 350, max: 400, kcal: 99, p: 4.1, f: 2.5, c: 15.2, water: 77.1, fiber: 1.5, micros: { vitA: 13, b_car: 9, b1: 0.11, b2: 0.15, choline: 21.5, b5: 0.45, b6: 0.08, b9: 10, b12: 0.34, vitC: 0.5, vitD: 0.03, vitE: 0.32, vitH: 6.8, vitK: 0.6, pp: 0.95, k: 185, ca: 109, mg: 38, na: 45, p_min: 148, cl: 98, fe: 0.85, i: 8.5, co: 2.2, mn: 0.88, cu: 105, mo: 12.5, se: 7.5, f_min: 35, cr: 3.2, zn: 0.95 } },
+    { id: "semolina_milk_1_8", name: "Каша манная на молоке 1.8% (без сахара)", role: "carb", meals: ["breakfast"], min: 350, max: 400, kcal: 96, p: 3.9, f: 1.7, c: 16.4, water: 77.3, fiber: 0.6, micros: { vitA: 14, b_car: 9, b1: 0.05, b2: 0.14, choline: 14.5, b5: 0.34, b6: 0.04, b9: 7, b12: 0.36, vitC: 0.5, vitD: 0.03, vitE: 0.16, vitH: 3.1, vitK: 0.2, pp: 0.72, k: 155, ca: 112, mg: 13, na: 45, p_min: 96, cl: 98, fe: 0.22, i: 8.2, co: 1.2, mn: 0.09, cu: 25, mo: 3.5, se: 7.2, f_min: 18, cr: 0.8, zn: 0.32 } },
+    { id: "greek_yogurt_2_prostokvashino", name: "Греческий йогурт 2% (Простоквашино)", role: "protein", meals: ["breakfast", "snack", "dinner"], fixed: true, weight: 235, kcal: 63, p: 8.7, f: 2.0, c: 2.5, water: 85.8, fiber: 0, micros: { vitA: 20, b_car: 12, b1: 0.04, b2: 0.24, choline: 16.5, b5: 0.42, b6: 0.06, b9: 11, b12: 0.55, vitC: 0.6, vitD: 0.04, vitE: 0.06, vitH: 4.5, vitK: 0.2, pp: 2.0, k: 145, ca: 115, mg: 12, na: 42, p_min: 142, cl: 78, fe: 0.08, i: 14, co: 1.0, mn: 0.01, cu: 15, mo: 5.5, se: 10.5, f_min: 18, cr: 0.8, zn: 0.55 } },
+    { id: "greek_yogurt_4_viola_free", name: "Йогурт греческий безлактозный 4% (Viola Free)", role: "protein", meals: ["breakfast", "snack", "dinner"], fixed: true, weight: 180, kcal: 92, p: 8.4, f: 4.0, c: 5.5, water: 81.2, fiber: 0, micros: { vitA: 38, b_car: 22, b1: 0.04, b2: 0.23, choline: 16.0, b5: 0.40, b6: 0.06, b9: 11, b12: 0.52, vitC: 0.6, vitD: 0.08, vitE: 0.11, vitH: 4.3, vitK: 0.4, pp: 1.95, k: 140, ca: 112, mg: 12, na: 42, p_min: 138, cl: 76, fe: 0.08, i: 13.5, co: 1.0, mn: 0.01, cu: 15, mo: 5.3, se: 10.2, f_min: 18, cr: 0.8, zn: 0.53 } },
+    { id: "drink_yogurt_parmalat_muesli_coconut_lf", name: "Биойогурт питьевой Parmalat Comfort мюсли-кокос 1.5%", role: "carb", meals: ["breakfast", "snack"], fixed: true, weight: 290, kcal: 81, p: 2.8, f: 1.5, c: 12.9, water: 81.8, fiber: 0.7, micros: { vitA: 12, b_car: 8, b1: 0.04, b2: 0.14, choline: 12.5, b5: 0.30, b6: 0.05, b9: 8, b12: 0.32, vitC: 0.8, vitD: 0.03, vitE: 0.14, vitH: 3.5, vitK: 0.2, pp: 0.65, k: 155, ca: 102, mg: 18, na: 45, p_min: 92, cl: 85, fe: 0.35, i: 7.5, co: 1.1, mn: 0.16, cu: 42, mo: 4.5, se: 6.8, f_min: 16, cr: 1.0, zn: 0.42 } },
+    { id: "poached_egg_toast_rzhanoy", name: "Тост с яйцом пашот (яйцо 50 г + хлеб заварной 30 г)", role: "protein", meals: ["breakfast", "snack"], min: 80, max: 160, kcal: 194.4, p: 10.4, f: 6.3, c: 22.9, water: 57.3, fiber: 1.7, micros: { vitA: 100, b_car: 7.9, b1: 0.09, b2: 0.29, choline: 189, b5: 1.03, b6: 0.16, b9: 39.5, b12: 0.56, vitC: 0, vitD: 1.25, vitE: 0.98, vitH: 14.3, vitK: 0.64, pp: 3.01, k: 152, ca: 45.5, mg: 24.8, na: 279, p_min: 174, cl: 389, fe: 2.11, i: 16.7, co: 3.7, mn: 0.45, cu: 124, mo: 11.6, se: 25.9, f_min: 16.9, cr: 3.1, zn: 1.31 } },
+    { id: "cauliflower_boiled", name: "Капуста цветная (отварная)", role: "veg", meals: ["lunch", "dinner"], min: 100, max: 350, kcal: 23, p: 1.8, f: 0.5, c: 4.1, water: 93.0, fiber: 2.3, micros: { vitA: 1, b_car: 8, b1: 0.04, b2: 0.05, choline: 39.1, b5: 0.51, b6: 0.17, b9: 44, b12: 0, vitC: 44.3, vitD: 0, vitE: 0.07, vitH: 1.5, vitK: 13.8, pp: 0.41, k: 142, ca: 16, mg: 9, na: 15, p_min: 32, cl: 24, fe: 0.32, i: 1.5, co: 1.0, mn: 0.13, cu: 33, mo: 8.5, se: 0.6, f_min: 1.0, cr: 0.8, zn: 0.17 } },
+    { id: "semolina_dry_mistral", name: "Крупа манная «Мистраль» (сухой вес)", role: "carb", meals: ["breakfast"], min: 25, max: 80, kcal: 345.3, p: 11.2, f: 0.9, c: 71.4, water: 14.0, fiber: 3.4, micros: { vitA: 0, b_car: 0, b1: 0.14, b2: 0.04, choline: 14.0, b5: 0.42, b6: 0.17, b9: 23, b12: 0, vitC: 0, vitD: 0, vitE: 1.5, vitH: 4.5, vitK: 0.3, pp: 3.0, k: 130, ca: 20, mg: 18, na: 2, p_min: 85, cl: 22, fe: 1.0, i: 1.5, co: 2.0, mn: 0.44, cu: 100, mo: 11.5, se: 18.5, f_min: 20, cr: 1.5, zn: 0.59 } },
+    { id: "cheese_natura_creamy_45_lf", name: "Сыр Natura Сливочный безлактозный 45%", role: "fat", meals: ["breakfast", "lunch", "dinner", "snack"], min: 20, max: 60, kcal: 340, p: 25.0, f: 26.0, c: 0, water: 45.0, fiber: 0, micros: { vitA: 235, b_car: 140, b1: 0.03, b2: 0.35, choline: 16.5, b5: 0.42, b6: 0.08, b9: 20, b12: 1.5, vitC: 0, vitD: 0.5, vitE: 0.45, vitH: 3.6, vitK: 2.3, pp: 5.8, k: 95, ca: 760, mg: 28, na: 620, p_min: 520, cl: 950, fe: 0.4, i: 35, co: 2.5, mn: 0.02, cu: 35, mo: 12, se: 18.5, f_min: 35, cr: 1.5, zn: 3.6 } },
+    { id: "veg_vermicelli_potato_soup", name: "Суп вегетарианский с вермишелью, картофелем и морковью", role: "carb", meals: ["lunch", "dinner"], min: 250, max: 500, kcal: 38, p: 0.9, f: 1.1, c: 6.1, water: 90.8, fiber: 0.6, micros: { vitA: 42, b_car: 415, b1: 0.03, b2: 0.02, choline: 4.5, b5: 0.11, b6: 0.06, b9: 7, b12: 0, vitC: 2.2, vitD: 0, vitE: 0.52, vitH: 0.6, vitK: 2.8, pp: 0.36, k: 112, ca: 9, mg: 8, na: 245, p_min: 18, cl: 375, fe: 0.28, i: 1.5, co: 0.8, mn: 0.06, cu: 32, mo: 3.5, se: 1.2, f_min: 5.0, cr: 0.6, zn: 0.14 } },
+    { id: "mashed_potatoes_milk_butter", name: "Картофельное пюре (на молоке с маслом)", role: "carb", meals: ["lunch", "dinner"], min: 100, max: 300, kcal: 104, p: 2.1, f: 3.8, c: 15.2, water: 77.6, fiber: 1.4, micros: { vitA: 34, b_car: 14, b1: 0.08, b2: 0.06, choline: 12.8, b5: 0.34, b6: 0.21, b9: 15, b12: 0.08, vitC: 7.5, vitD: 0.05, vitE: 0.14, vitH: 0.8, vitK: 1.9, pp: 1.15, k: 345, ca: 26, mg: 19, na: 255, p_min: 52, cl: 390, fe: 0.35, i: 5.5, co: 2.2, mn: 0.13, cu: 85, mo: 6.5, se: 1.2, f_min: 18, cr: 1.2, zn: 0.28 } },
+
+];
+
+let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+
+const SUPPLEMENTS = [
+    { id: "sup_d", name: "Витамин D3", unit: "МЕ", defaultDose: 2000, step: 500, factor: 0.025, micros: { vitD: 1 } },
+    { id: "sup_mg", name: "Магний", unit: "мг", defaultDose: 300, step: 50, factor: 1, micros: { mg: 1 } },
+    { id: "sup_c", name: "Витамин C", unit: "мг", defaultDose: 250, step: 50, factor: 1, micros: { vitC: 1 } },
+    { id: "sup_fe", name: "Железо", unit: "мг", defaultDose: 14, step: 1, factor: 1, micros: { fe: 1 } },
+    { id: "sup_i", name: "Йод", unit: "мкг", defaultDose: 150, step: 50, factor: 1, micros: { i: 1 } },
+    { id: "sup_b9", name: "Фолиевая кислота (B9)", unit: "мкг", defaultDose: 400, step: 100, factor: 1, micros: { b9: 1 } },
+    { id: "sup_b1", name: "Витамин B1", unit: "мг", defaultDose: 1.5, step: 0.5, factor: 1, micros: { b1: 1 } },
+    { id: "sup_b2", name: "Витамин B2", unit: "мг", defaultDose: 1.8, step: 0.5, factor: 1, micros: { b2: 1 } },
+    { id: "sup_b5", name: "Витамин B5", unit: "мг", defaultDose: 5, step: 1, factor: 1, micros: { b5: 1 } },
+    { id: "sup_b6", name: "Витамин B6", unit: "мг", defaultDose: 2, step: 0.5, factor: 1, micros: { b6: 1 } },
+    { id: "sup_b12", name: "Витамин B12", unit: "мкг", defaultDose: 100, step: 50, factor: 1, micros: { b12: 1 } },
+    { id: "sup_b", name: "B-комплекс (шт)", unit: "шт", defaultDose: 1, step: 0.5, factor: 1, micros: { b1: 1.5, b2: 1.8, b5: 5, b6: 2, b9: 400, b12: 3, vitH: 50, pp: 20 } }
+];
+
+
+const MICRO_TARGETS = {
+    vitA: { name: "Витамин A", unit: "мкг", rda: 800, ul: 3000 },
+    b_car: { name: "Бета-каротин (b-car)", unit: "мкг", rda: 5000, ul: 15000 },
+    b1: { name: "Витамин B1", unit: "мг", rda: 1.5, ul: 100 },
+    b2: { name: "Витамин B2", unit: "мг", rda: 1.8, ul: 100 },
+    choline: { name: "Холин", unit: "мг", rda: 500, ul: 3500 },
+    b5: { name: "Витамин B5", unit: "мг", rda: 5, ul: 200 },
+    b6: { name: "Витамин B6", unit: "мг", rda: 2.0, ul: 25 },
+    b9: { name: "Витамин B9 (Фолаты)", unit: "мкг", rda: 400, ul: 1000 },
+    b12: { name: "Витамин B12", unit: "мкг", rda: 3.0, ul: 100 },
+    vitC: { name: "Витамин C", unit: "мг", rda: 100, ul: 2000 },
+    vitD: { name: "Витамин D", unit: "мкг", rda: 15, ul: 100 },
+    vitE: { name: "Витамин E", unit: "мг", rda: 15, ul: 300 },
+    vitH: { name: "Витамин H (Биотин)", unit: "мкг", rda: 50, ul: 1000 },
+    vitK: { name: "Витамин K", unit: "мкг", rda: 120, ul: 1000 },
+    pp: { name: "Витамин PP (Ниацин)", unit: "мг", rda: 20, ul: 60 },
+    k: { name: "Калий (K)", unit: "мг", rda: 3500, ul: 6000 },
+    ca: { name: "Кальций (Ca)", unit: "мг", rda: 1000, ul: 2500 },
+    mg: { name: "Магний (Mg)", unit: "мг", rda: 420, ul: 800 },
+    na: { name: "Натрий (Na)", unit: "мг", rda: 1300, ul: 2300 },
+    p_min: { name: "Фосфор (P)", unit: "мг", rda: 700, ul: 4000 },
+    cl: { name: "Хлор (Cl)", unit: "мг", rda: 2300, ul: 3600 },
+    fe: { name: "Железо (Fe)", unit: "мг", rda: 18, ul: 45 },
+    i: { name: "Йод (I)", unit: "мкг", rda: 150, ul: 600 },
+    co: { name: "Кобальт (Co)", unit: "мкг", rda: 10, ul: 100 },
+    mn: { name: "Марганец (Mn)", unit: "мг", rda: 2.0, ul: 11 },
+    cu: { name: "Медь (Cu)", unit: "мкг", rda: 1000, ul: 5000 },
+    mo: { name: "Молибден (Mo)", unit: "мкг", rda: 70, ul: 600 },
+    se: { name: "Селен (Se)", unit: "мкг", rda: 55, ul: 300 },
+    f_min: { name: "Фтор (F)", unit: "мкг", rda: 4000, ul: 10000 },
+    cr: { name: "Хром (Cr)", unit: "мкг", rda: 40, ul: 250 },
+    zn: { name: "Цинк (Zn)", unit: "мг", rda: 12, ul: 25 }
+};
+
+
+const MEAL_TEMPLATES = [
+    { name: "Завтрак", tag: "breakfast", roles: ["carb", "protein", "fat"] },
+    { name: "Перекус 1 (на учебу)", tag: "snack", roles: ["protein", "snack_carb"] },
+    { name: "Обед", tag: "lunch", roles: ["protein", "carb", "veggie"] },
+    { name: "Перекус 2 (полдник)", tag: "snack", roles: ["snack_carb", "fat"] },
+    { name: "Ужин", tag: "dinner", roles: ["protein", "carb", "veggie"] }
+];
+
+const STORAGE_KEY = "nutrients_diary_v8";
+let appState = new Object();
+appState.settings = { p: 130, f: 60, c: 185, kcal: 1800, defaultSupps: new Array() };
+appState.customProducts = null;
+appState.days = new Object();
+function getTodayStr() {
+    const d = new Date();
+    const offset = d.getTimezoneOffset() * 60000;
+    return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+}
+function createEmptyMeals() {
+    return MEAL_TEMPLATES.map(t => ({ name: t.name, items: [] }));
+}
+let currentDate = getTodayStr();
+let currentMode = 'auto';
+let autoPlan = null;
+let manualPlan = createEmptyMeals();
+function loadStorage() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.settings) {
+                appState = parsed;
+                if (Array.isArray(parsed.customProducts) && parsed.customProducts.length > 0) {
+                    PRODUCTS = parsed.customProducts;
+                }
+            }
+        }
+    } catch (e) {}
+}
+function saveStorage() {
+    try {
+        const activeSupps = SUPPLEMENTS.filter(s => document.getElementById(s.id)?.checked).map(s => s.id);
+        appState.settings = {
+            p: Number(document.getElementById("targetP").value) || 0,
+            f: Number(document.getElementById("targetF").value) || 0,
+            c: Number(document.getElementById("targetC").value) || 0,
+            kcal: Number(document.getElementById("targetKcal").value) || 0,
+            defaultSupps: activeSupps
+        };
+        appState.customProducts = PRODUCTS;
+        appState.days[currentDate] = {
+            mode: currentMode,
+            autoPlan: serializePlan(autoPlan),
+            manualPlan: serializePlan(manualPlan),
+            supps: activeSupps
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    } catch (e) {}
+}
+function serializePlan(plan) {
+    if (!plan) return null;
+    return plan.map(m => ({
+        name: m.name,
+        items: m.items.map(i => ({ id: i.product.id, grams: i.grams }))
+    }));
+}
+function deserializePlan(savedPlan) {
+    if (!savedPlan) return null;
+    return savedPlan.map((m, idx) => ({
+        name: m.name || MEAL_TEMPLATES.at(idx).name,
+        items: (m.items || []).map(i => {
+            const prod = PRODUCTS.find(p => p.id === i.id);
+            return prod ? { product: prod, grams: i.grams } : null;
+        }).filter(Boolean)
+    }));
+}
+function loadDayState(dateStr) {
+    currentDate = dateStr;
+    document.getElementById("diaryDate").value = dateStr;
+    const dayData = appState.days[dateStr];
+    const suppsToSet = dayData ? dayData.supps : appState.settings.defaultSupps;
+    SUPPLEMENTS.forEach(s => {
+        const cb = document.getElementById(s.id);
+        if (cb) cb.checked = suppsToSet.includes(s.id);
+    });
+    if (dayData) {
+        autoPlan = deserializePlan(dayData.autoPlan);
+        manualPlan = deserializePlan(dayData.manualPlan) || createEmptyMeals();
+        switchMode(dayData.mode || 'auto', true);
+    } else {
+        autoPlan = null;
+        manualPlan = createEmptyMeals();
+        switchMode('auto', true);
+    }
+}
+function onDateChange() {
+    const val = document.getElementById("diaryDate").value;
+    if (val) loadDayState(val);
+}
+function changeDate(deltaDays) {
+    const d = new Date(currentDate + "T12:00:00");
+    d.setDate(d.getDate() + deltaDays);
+    loadDayState(d.toISOString().slice(0, 10));
+}
+function setToday() {
+    loadDayState(getTodayStr());
+}
+const supContainer = document.getElementById("supplementsList");
+supContainer.innerHTML = "";
+SUPPLEMENTS.forEach(function(s) {
+    const lbl = document.createElement("label");
+    lbl.className = "sup-label";
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.id = s.id;
+    cb.onchange = onSupplementsChange;
+
+    const span = document.createElement("span");
+    span.textContent = s.name;
+
+    const doseInp = document.createElement("input");
+    doseInp.type = "number";
+    doseInp.id = s.id + "_qty";
+    doseInp.value = String(s.defaultDose);
+    doseInp.min = "0";
+    doseInp.max = "100000";
+    doseInp.step = String(s.step);
+    doseInp.style.width = "72px";
+    doseInp.style.padding = "3px 6px";
+    doseInp.style.fontSize = "13px";
+    doseInp.style.marginLeft = "6px";
+    doseInp.onclick = function(e) { e.stopPropagation(); };
+    doseInp.onchange = onSupplementsChange;
+    doseInp.oninput = onSupplementsChange;
+
+    const unitSpan = document.createElement("span");
+    unitSpan.textContent = s.unit;
+    unitSpan.style.fontSize = "12px";
+    unitSpan.style.color = "#64748b";
+
+    lbl.appendChild(cb);
+    lbl.appendChild(span);
+    lbl.appendChild(doseInp);
+    lbl.appendChild(unitSpan);
+    supContainer.appendChild(lbl);
+});
+
+
+function rebuildProductDatalist() {
+    const prodDatalist = document.getElementById("productsDatalist");
+    prodDatalist.innerHTML = "";
+    PRODUCTS.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.name;
+        prodDatalist.appendChild(opt);
+    });
+}
+function findProductBySearchInput() {
+    const val = document.getElementById("manualProductSearch").value.trim().toLowerCase();
+    if (!val) return null;
+    return PRODUCTS.find(p => p.name.toLowerCase() === val)
+    || PRODUCTS.find(p => p.name.toLowerCase().includes(val));
+}
+function onManualProductSearch() {
+    const prod = findProductBySearchInput();
+    if (prod) document.getElementById("manualGrams").value = prod.fixed ? prod.weight : 100;
+}
+function onSupplementsChange() {
+    saveStorage();
+    refreshCurrentView();
+}
+function onSettingsChange() {
+    checkKBJUBalance();
+    saveStorage();
+    if (getActivePlan()) refreshCurrentView();
+}
+function checkKBJUBalance() {
+    const kcal = Number(document.getElementById("targetKcal").value) || 0;
+    const p = Number(document.getElementById("targetP").value) || 0;
+    const f = Number(document.getElementById("targetF").value) || 0;
+    const c = Number(document.getElementById("targetC").value) || 0;
+    const infoBox = document.getElementById("kbjuInfo");
+    const kcalInput = document.getElementById("targetKcal");
+    const macroKcal = Math.round(p * 4 + f * 9 + c * 4);
+    if (Math.abs(macroKcal - kcal) > 60) {
+        kcalInput.classList.add("input-error");
+        infoBox.style.display = "block";
+        infoBox.innerHTML = '💡 Приоритет отдан БЖУ: ваши БЖУ дают ' + macroKcal + ' ккал (ориентир ' + kcal + ' ккал). Меню собирается под граммы БЖУ.Обновить ориентир на ' + macroKcal + ' ккал';
+    } else {
+        kcalInput.classList.remove("input-error");
+        infoBox.style.display = "none";
+    }
+}
+function syncKcalToMacros(newKcal) {
+    document.getElementById("targetKcal").value = newKcal;
+    onSettingsChange();
+}
+function switchMode(mode, skipSave = false) {
+    currentMode = mode;
+    document.getElementById("tabAuto").classList.toggle("active", mode === 'auto');
+    document.getElementById("tabManual").classList.toggle("active", mode === 'manual');
+    document.getElementById("panelAuto").style.display = mode === 'auto' ? 'block' : 'none';
+    document.getElementById("panelManual").style.display = mode === 'manual' ? 'block' : 'none';
+    if (!skipSave) saveStorage();
+    if (mode === 'manual') {
+        document.getElementById("resultArea").style.display = "block";
+        renderAll(manualPlan, true);
+    } else if (autoPlan) {
+        renderAll(autoPlan, false);
+    } else {
+        document.getElementById("resultArea").style.display = "none";
+    }
+}
+function getActivePlan() {
+    return currentMode === 'auto' ? autoPlan : manualPlan;
+}
+function refreshCurrentView() {
+    const plan = getActivePlan();
+    if (plan) renderAll(plan, currentMode === 'manual');
+}
+function pickRandom(arr, excludeIds) {
+    const filtered = arr.filter(p => !excludeIds.includes(p.id));
+    const pool = filtered.length ? filtered : arr;
+    return pool.at(Math.floor(Math.random() * pool.length));
+}
+function buildSingleMeal(mealIdx, usedIds) {
+    const tpl = MEAL_TEMPLATES.at(mealIdx);
+    const targetP = Number(document.getElementById("targetP").value) || 130;
+    const items = [];
+    tpl.roles.forEach(roleTag => {
+        if (tpl.tag === "snack" && roleTag === "protein" && targetP < 95) return;
+        const candidates = PRODUCTS.filter(p => p.meals.includes(tpl.tag) && p.role === roleTag);
+        if (candidates.length > 0) {
+            const chosen = pickRandom(candidates, usedIds);
+            usedIds.push(chosen.id);
+            const startGrams = chosen.fixed ? chosen.weight : Math.round(((chosen.min + chosen.max) / 2) / 5) * 5;
+            items.push({ product: chosen, grams: startGrams });
+        }
+    });
+    return { name: tpl.name, items };
+}
+    function balanceMacrosPriority(meals) {
+        const targetP = Number(document.getElementById("targetP").value) || 130;
+        const targetF = Number(document.getElementById("targetF").value) || 60;
+        const targetC = Number(document.getElementById("targetC").value) || 185;
+
+        const getTotalLoss = (tot) => {
+            const errP = Math.abs(tot.p - targetP) / (targetP || 1);
+            const errF = Math.abs(tot.f - targetF) / (targetF || 1);
+            const errC = Math.abs(tot.c - targetC) / (targetC || 1);
+            const macroLoss = (errP * 1.6) + (errF * 1.4) + (errC * 1.4);
+
+            let microDeficitSum = 0;
+            let microCount = 0;
+            for (let key in MICRO_TARGETS) {
+                const rda = MICRO_TARGETS[key].rda;
+                const ul = MICRO_TARGETS[key].ul;
+                const val = tot.micros[key] || 0;
+                microCount++;
+                if (val < rda) {
+                    microDeficitSum += (rda - val) / rda;
+                } else if (val > ul) {
+                    microDeficitSum += 0.5;
+                }
+            }
+            const microLoss = (microDeficitSum / (microCount || 1)) * 0.25;
+            return macroLoss + microLoss;
+        };
+
+        for (let step = 0; step < 600; step++) {
+            const currentLoss = getTotalLoss(calcTotals(meals));
+            let bestMove = null;
+            let bestLoss = currentLoss;
+
+            meals.forEach(m => m.items.forEach(item => {
+                if (item.product.fixed) return;
+                const flexMin = Math.min(item.product.min, 15);
+                const flexMax = Math.max(item.product.max, 320);
+
+                [5, -5].forEach(delta => {
+                    const nextGrams = item.grams + delta;
+                    if (nextGrams >= flexMin && nextGrams <= flexMax) {
+                        item.grams = nextGrams;
+                        const newLoss = getTotalLoss(calcTotals(meals));
+                        if (newLoss < bestLoss - 0.0001) {
+                            bestLoss = newLoss;
+                            bestMove = { item, grams: nextGrams };
+                        }
+                        item.grams -= delta;
+                    }
+                });
+            }));
+
+            if (!bestMove) break;
+            bestMove.item.grams = bestMove.grams;
+        }
+    }
+
+    function generatePlan() {
+        let bestMeals = null;
+        let bestScore = -999999;
+
+        const targetP = Number(document.getElementById("targetP").value) || 130;
+        const targetF = Number(document.getElementById("targetF").value) || 60;
+        const targetC = Number(document.getElementById("targetC").value) || 185;
+
+        for (let attempt = 0; attempt < 6; attempt++) {
+            const usedIds = [];
+            const candidateMeals = MEAL_TEMPLATES.map((_, idx) => buildSingleMeal(idx, usedIds));
+            balanceMacrosPriority(candidateMeals);
+
+            const tot = calcTotals(candidateMeals);
+            const macroErr = (Math.abs(tot.p - targetP) / (targetP || 1))
+            + (Math.abs(tot.f - targetF) / (targetF || 1))
+            + (Math.abs(tot.c - targetC) / (targetC || 1));
+
+            let microSum = 0;
+            let cnt = 0;
+            for (let key in MICRO_TARGETS) {
+                cnt++;
+                microSum += Math.min(1, (tot.micros[key] || 0) / MICRO_TARGETS[key].rda);
+            }
+            const microScore = microSum / (cnt || 1);
+            const totalCandidateScore = microScore - (macroErr * 3);
+
+            if (totalCandidateScore > bestScore) {
+                bestScore = totalCandidateScore;
+                bestMeals = candidateMeals;
+            }
+        }
+
+        autoPlan = bestMeals;
+        saveStorage();
+        renderAll(autoPlan, false);
+    }
+
+    function replaceMeal(mealIdx) {
+        if (!autoPlan) return;
+        const usedIds = [];
+        autoPlan.forEach((m, idx) => {
+            if (idx !== mealIdx) m.items.forEach(i => usedIds.push(i.product.id));
+        });
+        autoPlan.at(mealIdx).items.forEach(i => usedIds.push(i.product.id));
+        autoPlan[mealIdx] = buildSingleMeal(mealIdx, usedIds);
+        balanceMacrosPriority(autoPlan);
+        saveStorage();
+        renderAll(autoPlan, false);
+    }
+    function addManualItem() {
+        const mealIdx = Number(document.getElementById("manualMealSelect").value);
+        const prod = findProductBySearchInput();
+        const grams = Number(document.getElementById("manualGrams").value);
+        if (!prod) { alert("Выберите продукт из списка при поиске."); return; }
+        if (grams <= 0) return;
+        manualPlan.at(mealIdx).items.push({ product: prod, grams });
+        document.getElementById("manualProductSearch").value = "";
+        saveStorage();
+        renderAll(manualPlan, true);
+    }
+    function removeManualItem(mealIdx, itemIdx) {
+        manualPlan.at(mealIdx).items.splice(itemIdx, 1);
+        saveStorage();
+        renderAll(manualPlan, true);
+    }
+    function calcTotals(meals) {
+        let totals = { kcal: 0, p: 0, f: 0, c: 0, water: 0, fiber: 0, micros: {}, microSources: {} };
+        for (let key in MICRO_TARGETS) {
+            totals.micros[key] = 0;
+            totals.microSources[key] = [];
+        }
+        meals.forEach(m => m.items.forEach(item => {
+            const k = item.grams / 100;
+            totals.kcal += (item.product.kcal || 0) * k;
+            totals.p += (item.product.p || 0) * k;
+            totals.f += (item.product.f || 0) * k;
+            totals.c += (item.product.c || 0) * k;
+            totals.water += (item.product.water || 0) * k;
+            totals.fiber += (item.product.fiber || 0) * k;
+            for (let key in totals.micros) {
+                const amount = ((item.product.micros && item.product.micros[key]) || 0) * k;
+                if (amount > 0) {
+                    totals.micros[key] += amount;
+                    totals.microSources[key].push({ label: item.product.name + ' (' + item.grams + ' г)', val: amount });
+                }
+            }
+        }));
+        SUPPLEMENTS.forEach(function(s) {
+            const cb = document.getElementById(s.id);
+            const qInp = document.getElementById(s.id + "_qty");
+            const dose = qInp ? (Number(qInp.value) || 0) : s.defaultDose;
+            if (cb && cb.checked && dose > 0) {
+                for (let key in s.micros) {
+                    if (totals.micros[key] !== undefined && s.micros[key] > 0) {
+                        const added = s.micros[key] * dose * (s.factor || 1);
+                        totals.micros[key] += added;
+                        totals.microSources[key].push({ label: "💊 " + s.name + " (" + dose + " " + s.unit + ")", val: added });
+                    }
+                }
+            }
+        });
+
+        for (let key in totals.microSources) {
+            totals.microSources[key].sort((a, b) => b.val - a.val);
+        }
+        return totals;
+    }
+    function formatRussianDate(dateStr) {
+        const parts = dateStr.split("-");
+        if (parts.length !== 3) return dateStr;
+        return parts.at(2) + '.' + parts.at(1) + '.' + parts.at(0);
+    }
+    function toggleMicroDetails(key) {
+        const el = document.getElementById("det_" + key);
+        if (el) el.classList.toggle("open");
+    }
+    function makeEl(tag, cls, text) {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    }
+
+    function renderAll(meals, isManual) {
+        document.getElementById("resultArea").style.display = "block";
+        const formattedDate = formatRussianDate(currentDate);
+        document.getElementById("menuDateLabel").textContent = formattedDate;
+        document.getElementById("pdfHeaderTitle").textContent = "Рацион и нутриенты за " + formattedDate;
+
+        const totals = calcTotals(meals);
+        const tKcal = Number(document.getElementById("targetKcal").value) || 0;
+        const tP = Number(document.getElementById("targetP").value) || 0;
+        const tF = Number(document.getElementById("targetF").value) || 0;
+        const tC = Number(document.getElementById("targetC").value) || 0;
+
+        const macroDiv = document.getElementById("macroSummary");
+        macroDiv.innerHTML = "";
+        const stats = [
+            { lbl: "Белки (приоритет)", val: Math.round(totals.p) + " г", tgt: "цель: " + tP + " г" },
+            { lbl: "Жиры (приоритет)", val: Math.round(totals.f) + " г", tgt: "цель: " + tF + " г" },
+            { lbl: "Углеводы (приоритет)", val: Math.round(totals.c) + " г", tgt: "цель: " + tC + " г" },
+            { lbl: "Калории (итог)", val: Math.round(totals.kcal) + " ккал", tgt: "ориентир: " + tKcal },
+            { lbl: "Вода (из еды)", val: Math.round(totals.water) + " г", tgt: "" },
+            { lbl: "Клетчатка", val: totals.fiber.toFixed(1) + " г", tgt: "" }
+        ];
+        stats.forEach(function(st) {
+            const box = makeEl("div", "stat-box");
+            box.appendChild(makeEl("div", "stat-lbl", st.lbl));
+            box.appendChild(makeEl("div", "stat-val", st.val));
+            if (st.tgt) box.appendChild(makeEl("div", "stat-target", st.tgt));
+            macroDiv.appendChild(box);
+        });
+
+        let totalScoreSum = 0;
+        let countMicros = 0;
+        let okCount = 0;
+        let lowCount = 0;
+        let highCount = 0;
+
+        for (let key in MICRO_TARGETS) {
+            const info = MICRO_TARGETS[key];
+            const val = totals.micros[key];
+            const ratio = val / info.rda;
+            countMicros++;
+
+            if (val > info.ul) {
+                highCount++;
+                totalScoreSum += 0.6;
+            } else if (ratio >= 0.8) {
+                okCount++;
+                totalScoreSum += 1.0;
+            } else {
+                lowCount++;
+                totalScoreSum += Math.max(0, ratio);
+            }
+        }
+
+
+        const finalScore = Math.round((totalScoreSum / (countMicros || 1)) * 100);
+        let verdictText = "Отличный баланс нутриентов";
+        if (finalScore < 50) verdictText = "Много дефицитов — стоит добавить овощи, крупы или БАДы";
+        else if (finalScore < 75) verdictText = "Хорошая база, но часть микроэлементов не добрана";
+        else if (finalScore < 90) verdictText = "Высокая нутритивная плотность рациона";
+
+        const scoreBox = document.getElementById("nutrientScoreBox");
+        if (scoreBox) {
+            scoreBox.innerHTML = "";
+            const card = makeEl("div", "score-card");
+            const top = makeEl("div", "score-top");
+            top.appendChild(makeEl("div", "score-title", "Оценка закрытия нутриентов: " + verdictText));
+            top.appendChild(makeEl("div", "score-badge", finalScore + " / 100%"));
+
+            const bg = makeEl("div", "score-bar-bg");
+            const fill = makeEl("div", "score-bar-fill");
+            fill.style.width = finalScore + "%";
+            if (finalScore < 50) fill.style.background = "linear-gradient(90deg, #c75464 0%, #ed7b8b 100%)";
+            else if (finalScore < 75) fill.style.background = "linear-gradient(90deg, #c78b5e 0%, #ebb68d 100%)";
+            bg.appendChild(fill);
+
+            const statsRow = makeEl("div", "score-stats");
+            statsRow.appendChild(makeEl("span", "", "✅ В норме: " + okCount + " из " + countMicros));
+            statsRow.appendChild(makeEl("span", "", "🔸 Не добрано (<80%): " + lowCount));
+            if (highCount > 0) {
+                statsRow.appendChild(makeEl("span", "", "⚠️ Превышен порог: " + highCount));
+            }
+
+            card.appendChild(top);
+            card.appendChild(bg);
+            card.appendChild(statsRow);
+            scoreBox.appendChild(card);
+        }
+
+
+
+        const microDiv = document.getElementById("microBars");
+        microDiv.innerHTML = "";
+        for (let key in MICRO_TARGETS) {
+            const info = MICRO_TARGETS[key];
+            const val = totals.micros[key];
+            const pct = Math.round((val / info.rda) * 100);
+            const barWidth = Math.min(pct, 100);
+            let barClass = "bar-fill";
+            let statusText = pct + "% ▾";
+
+            if (val > info.ul) { barClass += " bar-danger"; statusText = "⚠️ > " + info.ul + " " + info.unit + " ▾"; }
+            else if (pct < 80) { barClass += " bar-warn"; }
+
+            const formattedVal = val < 10 ? val.toFixed(2) : Math.round(val);
+            const wrap = makeEl("div", "bar-wrap");
+            wrap.onclick = function() { toggleMicroDetails(key); };
+
+            const hdr = makeEl("div", "bar-header");
+            const leftSpan = makeEl("span");
+            leftSpan.appendChild(makeEl("b", "", info.name + ": "));
+            leftSpan.appendChild(document.createTextNode(formattedVal + " / " + info.rda + " " + info.unit));
+            hdr.appendChild(leftSpan);
+            hdr.appendChild(makeEl("span", "", statusText));
+
+            const bg = makeEl("div", "bar-bg");
+            const fill = makeEl("div", barClass);
+            fill.style.width = barWidth + "%";
+            bg.appendChild(fill);
+
+            const det = makeEl("div", "micro-details");
+            det.id = "det_" + key;
+            const sources = totals.microSources[key];
+            if (sources.length) {
+                sources.forEach(function(s) {
+                    const line = makeEl("div", "source-line");
+                    line.appendChild(makeEl("span", "", s.label));
+                    const valStr = "+" + (s.val < 10 ? s.val.toFixed(2) : Math.round(s.val)) + " " + info.unit;
+                    line.appendChild(makeEl("b", "", valStr));
+                    det.appendChild(line);
+                });
+            } else {
+                const empty = makeEl("div", "", "Нет источников в рационе");
+                empty.style.color = "#94a3b8";
+                det.appendChild(empty);
+            }
+
+            wrap.appendChild(hdr);
+            wrap.appendChild(bg);
+            wrap.appendChild(det);
+            microDiv.appendChild(wrap);
+        }
+
+        const mealsDiv = document.getElementById("mealsOutput");
+        mealsDiv.innerHTML = "";
+        meals.forEach(function(m, idx) {
+            let mKcal = 0, mP = 0, mF = 0, mC = 0;
+            const block = makeEl("div", "meal-block");
+            const mHdr = makeEl("div", "meal-header");
+            const titleBox = makeEl("div");
+            titleBox.appendChild(makeEl("div", "meal-title", m.name));
+
+            const itemsWrap = makeEl("div");
+            m.items.forEach(function(i, itemIdx) {
+                const k = i.grams / 100;
+                const iKcal = Math.round((i.product.kcal || 0) * k);
+                const iP = ((i.product.p || 0) * k).toFixed(1);
+                const iF = ((i.product.f || 0) * k).toFixed(1);
+                const iC = ((i.product.c || 0) * k).toFixed(1);
+                mKcal += (i.product.kcal || 0) * k;
+                mP += (i.product.p || 0) * k;
+                mF += (i.product.f || 0) * k;
+                mC += (i.product.c || 0) * k;
+
+                const row = makeEl("div", "item-row");
+                const left = makeEl("div");
+                const nameDiv = makeEl("div", "item-name", i.product.name);
+                if (i.product.fixed) nameDiv.appendChild(makeEl("span", "badge-fixed", "целая уп."));
+                left.appendChild(nameDiv);
+                left.appendChild(makeEl("div", "item-sub", iKcal + " ккал • Б: " + iP + " г | Ж: " + iF + " г | У: " + iC + " г"));
+
+                const right = makeEl("div", "item-right");
+                right.appendChild(makeEl("b", "", i.grams + " г"));
+                if (isManual) {
+                    const delBtn = makeEl("button", "btn-del no-pdf", "✕");
+                    delBtn.onclick = function() { removeManualItem(idx, itemIdx); };
+                    right.appendChild(delBtn);
+                }
+
+                row.appendChild(left);
+                row.appendChild(right);
+                itemsWrap.appendChild(row);
+            });
+
+            if (m.items.length === 0) {
+                const emptyM = makeEl("div", "", "Пока ничего не добавлено");
+                emptyM.style.fontSize = "13.5px";
+                emptyM.style.color = "#94a3b8";
+                emptyM.style.padding = "6px 0";
+                itemsWrap.appendChild(emptyM);
+            } else {
+                titleBox.appendChild(makeEl("div", "meal-kbju", "Итого: " + Math.round(mKcal) + " ккал • Б: " + Math.round(mP) + " г | Ж: " + Math.round(mF) + " г | У: " + Math.round(mC) + " г"));
+            }
+
+            mHdr.appendChild(titleBox);
+            if (!isManual) {
+                const repBtn = makeEl("button", "btn-small no-pdf", "🔄 Заменить");
+                repBtn.onclick = function() { replaceMeal(idx); };
+                mHdr.appendChild(repBtn);
+            }
+
+            block.appendChild(mHdr);
+            block.appendChild(itemsWrap);
+            mealsDiv.appendChild(block);
+        });
+    }
+
+    // =========================================================================
+    // ПОЛНЫЙ РЕДАКТОР БАЗЫ ПРОДУКТОВ (КБЖУ, ВОДА, КЛЕТЧАТКА И ВСЕ ВИТАМИНЫ)
+    // =========================================================================
+    function buildDbMicroInputs() {
+        const container = document.getElementById("dbMicrosFields");
+        if (!container) return;
+        container.innerHTML = "";
+        for (let key in MICRO_TARGETS) {
+            const info = MICRO_TARGETS[key];
+            container.innerHTML +=
+                '' +
+                '' + info.name + ' (' + info.unit + '):' +
+                '' +
+                '';
+        }
+    }
+    function toggleDbMicros() {
+        const box = document.getElementById("dbMicrosFields");
+        if (!box) return;
+        box.style.display = (box.style.display === "none") ? "grid" : "none";
+    }
+    function openDbModal() {
+        buildDbMicroInputs();
+        document.getElementById("dbModal").style.display = "block";
+        resetDbForm();
+        renderDbList();
+    }
+    function closeDbModal() {
+        document.getElementById("dbModal").style.display = "none";
+    }
+    function resetDbForm() {
+        document.getElementById("editProdId").value = "";
+        document.getElementById("dbFormTitle").textContent = "Добавить новый продукт";
+        document.getElementById("dbName").value = "";
+        document.getElementById("dbRole").value = "protein";
+        document.getElementById("dbMeals").value = "lunch,dinner";
+        document.getElementById("dbP").value = "15";
+        document.getElementById("dbF").value = "5";
+        document.getElementById("dbC").value = "0";
+        document.getElementById("dbKcal").value = "105";
+        document.getElementById("dbMin").value = "50";
+        document.getElementById("dbMax").value = "220";
+        document.getElementById("dbWater").value = "70";
+        document.getElementById("dbFiber").value = "0";
+        for (let key in MICRO_TARGETS) {
+            const inp = document.getElementById("db_micro_" + key);
+            if (inp) inp.value = "0";
+        }
+    }
+    function editProductInForm(id) {
+        const prod = PRODUCTS.find(p => p.id === id);
+        if (!prod) return;
+        document.getElementById("editProdId").value = prod.id;
+        document.getElementById("dbFormTitle").textContent = "Редактировать: " + prod.name;
+        document.getElementById("dbName").value = prod.name;
+        document.getElementById("dbRole").value = prod.role || "protein";
+        document.getElementById("dbMeals").value = (prod.meals || ["lunch", "dinner"]).join(",");
+        document.getElementById("dbP").value = prod.p;
+        document.getElementById("dbF").value = prod.f;
+        document.getElementById("dbC").value = prod.c;
+        document.getElementById("dbKcal").value = prod.kcal;
+        document.getElementById("dbMin").value = prod.min || (prod.weight || 50);
+        document.getElementById("dbMax").value = prod.max || (prod.weight || 220);
+        document.getElementById("dbWater").value = prod.water || 0;
+        document.getElementById("dbFiber").value = prod.fiber || 0;
+        const micros = prod.micros || {};
+        for (let key in MICRO_TARGETS) {
+            const inp = document.getElementById("db_micro_" + key);
+            if (inp) inp.value = micros[key] !== undefined ? micros[key] : 0;
+        }
+        document.getElementById("dbMicrosFields").style.display = "grid";
+        document.getElementById("dbModal").scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function saveProductFromForm() {
+        const name = document.getElementById("dbName").value.trim();
+        if (!name) { alert("Введите название продукта!"); return; }
+        const microsObj = {};
+        for (let key in MICRO_TARGETS) {
+            const inp = document.getElementById("db_micro_" + key);
+            microsObj[key] = inp ? (Number(inp.value) || 0) : 0;
+        }
+        const editId = document.getElementById("editProdId").value;
+        const newObj = {
+            id: editId || ("custom_" + Date.now()),
+            name: name,
+            role: document.getElementById("dbRole").value,
+            meals: document.getElementById("dbMeals").value.split(","),
+            min: Number(document.getElementById("dbMin").value) || 30,
+            max: Number(document.getElementById("dbMax").value) || 200,
+            kcal: Number(document.getElementById("dbKcal").value) || 0,
+            p: Number(document.getElementById("dbP").value) || 0,
+            f: Number(document.getElementById("dbF").value) || 0,
+            c: Number(document.getElementById("dbC").value) || 0,
+            water: Number(document.getElementById("dbWater").value) || 0,
+            fiber: Number(document.getElementById("dbFiber").value) || 0,
+            micros: microsObj
+        };
+        if (editId) {
+            const idx = PRODUCTS.findIndex(p => p.id === editId);
+            if (idx !== -1) {
+                if (PRODUCTS.at(idx).fixed) {
+                    newObj.fixed = true;
+                    newObj.weight = PRODUCTS.at(idx).weight;
+                }
+                PRODUCTS[idx] = newObj;
+            }
+        } else {
+            PRODUCTS.push(newObj);
+        }
+        saveStorage();
+        rebuildProductDatalist();
+        renderDbList();
+        resetDbForm();
+        refreshCurrentView();
+    }
+    function deleteProductFromDb(id) {
+        if (PRODUCTS.length <= 3) { alert("В базе должно остаться хотя бы несколько продуктов."); return; }
+        if (!confirm("Удалить этот продукт из базы?")) return;
+        PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+        saveStorage();
+        rebuildProductDatalist();
+        renderDbList();
+        refreshCurrentView();
+    }
+    function resetDefaultProducts() {
+        if (!confirm("Вернуть исходную базу продуктов? Ваши изменения и добавленные продукты будут сброшены.")) return;
+        PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        saveStorage();
+        rebuildProductDatalist();
+        renderDbList();
+        resetDbForm();
+        refreshCurrentView();
+    }
+    function renderDbList() {
+        const listEl = document.getElementById("dbProductsList");
+        listEl.innerHTML = "";
+        PRODUCTS.forEach(function(p) {
+            const row = document.createElement("div");
+            row.className = "db-list-item";
+
+            const infoDiv = document.createElement("div");
+            const titleB = document.createElement("b");
+            titleB.textContent = p.name;
+
+            const subDiv = document.createElement("div");
+            subDiv.style.fontSize = "12px";
+            subDiv.style.color = "#64748b";
+            subDiv.textContent = p.kcal + " ккал • Б:" + p.p + " Ж:" + p.f + " У:" + p.c + " • Вода:" + (p.water || 0) + "г • Клетч:" + (p.fiber || 0) + "г";
+
+            infoDiv.appendChild(titleB);
+            infoDiv.appendChild(subDiv);
+
+            const btnsDiv = document.createElement("div");
+            btnsDiv.style.whiteSpace = "nowrap";
+
+            const editBtn = document.createElement("button");
+            editBtn.className = "btn-small";
+            editBtn.textContent = "✏️ Изменить";
+            editBtn.onclick = function() { editProductInForm(p.id); };
+
+            const delBtn = document.createElement("button");
+            delBtn.className = "btn-del";
+            delBtn.textContent = "✕";
+            delBtn.onclick = function() { deleteProductFromDb(p.id); };
+
+            btnsDiv.appendChild(editBtn);
+            btnsDiv.appendChild(delBtn);
+
+            row.appendChild(infoDiv);
+            row.appendChild(btnsDiv);
+            listEl.appendChild(row);
+        });
+    }
+
+    function exportToPDF() {
+        window.print();
+    }
+    loadStorage();
+    rebuildProductDatalist();
+    document.getElementById("targetP").value = appState.settings.p;
+    document.getElementById("targetF").value = appState.settings.f;
+    document.getElementById("targetC").value = appState.settings.c;
+    document.getElementById("targetKcal").value = appState.settings.kcal;
+    checkKBJUBalance();
+    loadDayState(getTodayStr());
+
+</script>
+</body>
+</html>
